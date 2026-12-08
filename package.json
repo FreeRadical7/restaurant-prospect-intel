@@ -1,0 +1,25 @@
+{
+  "name": "restaurant-prospect-intel",
+  "private": true,
+  "type": "module",
+  "description": "Restaurant prospect dossiers for Shipday sales reps. Runs as a Claude artifact, or locally in Chrome with an Anthropic API key.",
+  "scripts": {
+    "start": "node app/start.mjs",
+    "serve": "node scripts/serve.mjs",
+    "package": "node scripts/package.mjs",
+    "lint": "eslint .",
+    "test": "node tests/smoke.mjs && node tests/lookup.mjs && node tests/local.mjs",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "globals": "^16.0.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "playwright-core": "^1.65.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

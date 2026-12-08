@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Restaurant Prospect Intel</title>
+    <meta name="claude:viewport-fit-sides" content="cover" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="css/site.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <h1>Restaurant Prospect Intel</h1>
+        <p class="lede">
+          Owner, contacts, delivery setup and a call plan for any restaurant.
+        </p>
+      </header>
+
+      <form class="console" id="form" autocomplete="off">
+        <div class="row">
+          <label class="field grow"
+            ><span class="sr">Restaurant name</span>
+            <input type="text" id="name" placeholder="Restaurant name" required
+          /></label>
+          <label class="field"
+            ><span class="sr">City, state or address</span>
+            <input type="text" id="city" placeholder="City or address"
+          /></label>
+          <button class="btn primary" id="go" type="submit">Look up</button>
+        </div>
+        <div class="recent" id="recent" hidden></div>
+      </form>
+
+      <section id="status" hidden></section>
+      <section id="picker" hidden></section>
+      <main class="dossier" id="dossier"></main>
+
+      <footer>
+        From public pages, so check sources before you call. Business contacts
+        only. Live lookups need the Claude desktop app or the local app.
+        <button class="linkbtn" id="apikey" type="button" hidden>API key</button>
+      </footer>
+    </div>
+
+    <!-- The local app only (js/host.js): asks for an Anthropic API key. -->
+    <dialog id="setup" aria-labelledby="setuptitle">
+      <form id="setupform" method="dialog">
+        <h2 id="setuptitle">Connect to Claude</h2>
+        <p>
+          Lookups call Claude through your Anthropic API account, billed per use.
+          Create a key at
+          <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a>
+          and paste it here. It's saved on this computer only.
+        </p>
+        <label class="field"
+          ><span class="sr">Anthropic API key</span>
+          <input type="password" id="setupkey" placeholder="sk-ant-..." autocomplete="off" required
+        /></label>
+        <p class="setupmsg" id="setupmsg" role="status"></p>
+        <div class="row">
+          <button class="btn primary" id="setupsave" type="submit">Save key</button>
+          <button class="btn" id="setupcancel" type="button">Not now</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
